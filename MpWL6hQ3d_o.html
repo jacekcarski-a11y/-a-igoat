@@ -59,7 +59,7 @@
   <p class="hint" id="hint">Pritisni na darilo, če te zanima, koga letos obdaruješ!</p>
 
 <script>
-  const DATA = "Fqp97byRJMP0xEnc7fr4yf4451N6HwSu+JLe0S3TFBd1uwEwXTjyZE2XiMPlUlSUAdcRinj2GB1XG9LsK9sja6NsaA==";
+  const DATA = "lecZNIg+TYHZGxw4aGJjHfHTGkAs/JelPqG7cUqxhRVIuZrrkO7dzd72zPjeE4A0yugKjNZgRqscy+UmBPKPyUFUSBeo";
   const b64 = s => Uint8Array.from(
     atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
 
@@ -72,11 +72,9 @@
         { name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12));
       const info = JSON.parse(new TextDecoder().decode(plain));
       document.getElementById("greeting").textContent = "Živjo " + info.giver + "!";
-      document.getElementById("to").textContent = "dragi" + info.giver + ",";
+      document.getElementById("to").textContent = "Dragi " + info.giver + ",";
       document.getElementById("receiver").textContent = info.receiver;
     } catch (e) {
-      console.error(e);
-      document.getElementById("greeting").textContent = e.name + ": " + e.message;
       document.getElementById("greeting").textContent =
         "This link is incomplete. Please use the full link from your email." + key;
       document.getElementById("scene").style.display = "none";
